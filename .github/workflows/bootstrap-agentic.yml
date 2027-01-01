@@ -1,33 +1,108 @@
-name: Agentic import snapshot
+name: Prepare verified agentic import
 
 on:
   push:
     branches: [chore/1-import-agentic-infrastructure]
-    paths: [.github/workflows/bootstrap-agentic.yml]
+    paths:
+      - .github/workflows/bootstrap-agentic.yml
+      - .github/import-agentic.tar.gz
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  snapshot:
+  prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      EXPECTED_TREE: a63cad0be6103792ff24f5ac9a8350284ffbdfbdaa873100303a233a44fe76a3
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: import-transport
+          path: .github/import-agentic.tar.gz
+          retention-days: 1
+          include-hidden-files: true
+      - name: Verify and unpack the reviewed import source
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, pathlib, tarfile
+          archive = pathlib.Path('.github/import-agentic.tar.gz')
+          expected = '634be4185cd501b760b2643fbd83f46ab1036a615c27ea7d2b2004fff089d75e'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == expected, 'Import transport checksum mismatch'
+          target = pathlib.Path(os.environ['RUNNER_TEMP']) / 'import-source'
+          target.mkdir()
+          with tarfile.open(archive) as tar:
+              assert set(tar.getnames()) == {'import-agentic.py', 'scripts/check-agentic.py', 'scripts/test-agentic.py'}
+              tar.extractall(target, filter='data')
+          PY
       - name: Read the pinned upstream revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: mirzawho/paas-engine
           ref: dab50685b751a02926def0c9a1fc71be88e78d32d86921aef83a54fd25298030
+          path: upstream
           persist-credentials: false
-      - name: Export tracked public source without executing it
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Rebuild and validate the exact reviewed tree
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = dab50685b751a02926def0c9a1fc71be88e78d32d86921aef83a54fd25298030
-          git archive --format=tar.gz --output="$RUNNER_TEMP/paas-engine-source.tar.gz" HEAD
-          sha256sum "$RUNNER_TEMP/paas-engine-source.tar.gz"
+          test "$(git -C upstream rev-parse HEAD)" = dab50685b751a02926def0c9a1fc71be88e78d32d86921aef83a54fd25298030
+          export SOURCE_ROOT="$GITHUB_WORKSPACE/upstream"
+          export DEST_ROOT="$RUNNER_TEMP/prepared"
+          export IMPORT_ASSETS="$RUNNER_TEMP/import-source"
+          python3 "$IMPORT_ASSETS/import-agentic.py"
+          cd "$DEST_ROOT"
+          git init --object-format=sha256
+          git add .
+          test "$(git write-tree)" = "$EXPECTED_TREE"
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+          make check
+          git diff --cached --check
+      - name: Upload verified Git objects without changing branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, urllib.request
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'prepared'
+          rows = subprocess.check_output(['git', '-C', str(root), 'ls-files', '--stage', '-z']).decode().split('\0')
+          tree = []
+          for row in rows:
+              if not row:
+                  continue
+              info, name = row.split('\t', 1)
+              mode, _, stage = info.split()
+              assert stage == '0'
+              path = root / name
+              content = os.readlink(path) if mode == '120000' else path.read_text()
+              tree.append({'path': name, 'mode': mode, 'type': 'blob', 'content': content})
+          request = urllib.request.Request(
+              'https://api.github.com/repos/mirzawho/paas-builder/git/trees',
+              data=json.dumps({'tree': tree}).encode(), method='POST',
+              headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                       'Accept': 'application/vnd.github+json',
+                       'X-GitHub-Api-Version': '2022-11-28',
+                       'Content-Type': 'application/json'})
+          with urllib.request.urlopen(request, timeout=60) as response:
+              result = json.load(response)
+          assert result['sha'] == os.environ['EXPECTED_TREE'], 'Remote tree differs from tested tree'
+          print(json.dumps({'verified_tree': result['sha'], 'files': len(tree)}))
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'import-evidence.json').write_text(json.dumps(result))
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: agentic-upstream-source
-          path: ${{ runner.temp }}/paas-engine-source.tar.gz
+          name: verified-import-tree
+          path: ${{ runner.temp }}/import-evidence.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
