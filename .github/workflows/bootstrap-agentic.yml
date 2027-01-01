@@ -1,0 +1,33 @@
+name: Agentic import snapshot
+
+on:
+  push:
+    branches: [chore/1-import-agentic-infrastructure]
+    paths: [.github/workflows/bootstrap-agentic.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the pinned upstream revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mirzawho/paas-engine
+          ref: dab50685b751a02926def0c9a1fc71be88e78d32d86921aef83a54fd25298030
+          persist-credentials: false
+      - name: Export tracked public source without executing it
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = dab50685b751a02926def0c9a1fc71be88e78d32d86921aef83a54fd25298030
+          git archive --format=tar.gz --output="$RUNNER_TEMP/paas-engine-source.tar.gz" HEAD
+          sha256sum "$RUNNER_TEMP/paas-engine-source.tar.gz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: agentic-upstream-source
+          path: ${{ runner.temp }}/paas-engine-source.tar.gz
+          if-no-files-found: error
+          retention-days: 1
