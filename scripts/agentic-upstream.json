@@ -1,0 +1,438 @@
+{
+  "repository": "mirzawho/paas-engine",
+  "revision": "dab50685b751a02926def0c9a1fc71be88e78d32d86921aef83a54fd25298030",
+  "files": [
+    {
+      "path": ".agents/roles/implementer.md",
+      "mode": "100644",
+      "source_sha256": "ec6b77d91c1b2773d0b9c2f69b57a644a1ff39f166497210db32eee230a7b13d",
+      "adapted": false
+    },
+    {
+      "path": ".agents/roles/planner.md",
+      "mode": "100644",
+      "source_sha256": "2b7f49df222c345db534e3003308ab4f182d579890231c787f3ac29fc234810a",
+      "adapted": false
+    },
+    {
+      "path": ".agents/roles/reviewer.md",
+      "mode": "100644",
+      "source_sha256": "caeeb93b9fd581c6dbf98ac6b25de856aa13949601c99a237b6cde4cc8d43011",
+      "adapted": false
+    },
+    {
+      "path": ".agents/roles/verifier.md",
+      "mode": "100644",
+      "source_sha256": "414878c2403f2459a236f53939d1a96f3f01616ad3063b1acc5a7bfc80cff64b",
+      "adapted": false
+    },
+    {
+      "path": ".agents/skills/api-design/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "e7f9ce7dc9791bdd8e7778679233b250e913acf48ae8909f709b6f8ebfbad671",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/architecture/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "b5536432e48521d3a237976a684736eaef13a43679b53b5afd0db3757bf08d53",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/code-review/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "c2a2075a14bf7948e87fb1ee937a4a3d66600bcdf4071f9fe80eb86ed5bc31d5",
+      "adapted": false
+    },
+    {
+      "path": ".agents/skills/debugging/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "14aa49ba488c859ac28f29a7fe367efb8622d1efadbfe1a6e1fb1489f7e6f909",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/github-task/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "69fea79a631358a606f29bffc1b038920b6ef6fcc2ad22ed8c031e3626321dc9",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/go-development/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "09ef6ee0744795dae2c96ac07ca5af0d66ef6d991fef2d08cdf210d8a8a69367",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/kubernetes-operator/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "f45c6a5a94574a1fdc112519d96f9523c3063b455bdc2f45e6adce0249459e9f",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/readme-writing/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "1ffad07f3c5a1bfcca2d0485b6dcf298bd1e69fa1c3e4d15b644f2374b6c0496",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/release/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "eeeb16a21d309b7a0dfd8fbe5a5d94cdbdbc270a1a13f69183ce71a2f9bc45a4",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/security-review/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "64562e8c8e6f830940f3761cb3827b4151a59e9ef5bbfc45f5d667d243bb5f87",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/setup-tooling/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "aa695e689fcc3eac6490f2f0d46930e62734eb4d0604fb1c44a8dae96e4a583a",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/technical-writing/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "1f433bc970e46b985a83a0376d65243078595701d81a63979107a86039168313",
+      "adapted": true
+    },
+    {
+      "path": ".agents/skills/testing/SKILL.md",
+      "mode": "100644",
+      "source_sha256": "3ea67993aa9b79f986f0bd2d82e2011099b82aef6cf2ac9e9df09d6ed08f4e43",
+      "adapted": true
+    },
+    {
+      "path": ".claude/agents/implementer.md",
+      "mode": "100644",
+      "source_sha256": "accba78b3814ad545b50f24f3ae790ba8fc43ef2a02fc84fe802c4285e194e86",
+      "adapted": false
+    },
+    {
+      "path": ".claude/agents/planner.md",
+      "mode": "100644",
+      "source_sha256": "ab1f0c9b681359dca3f398533015f62557b618f01a2e8ef5875c02c593a35e8a",
+      "adapted": false
+    },
+    {
+      "path": ".claude/agents/reviewer.md",
+      "mode": "100644",
+      "source_sha256": "69ac93ebc82c66ce164a97027eefa3719e3c06a3bbf5f7388b4d7e789c0c0671",
+      "adapted": false
+    },
+    {
+      "path": ".claude/agents/verifier.md",
+      "mode": "100644",
+      "source_sha256": "1ea7bf1d101b3dcdfe4ff61e2bb522e7b8368122fc43b0c4cc6074bea02c1dbc",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/api-design",
+      "mode": "120000",
+      "source_sha256": "721f8c9d70869ee2b91b651d7cbb89cc4e20eb0435df011e9c3c0ba63f46b592",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/architecture",
+      "mode": "120000",
+      "source_sha256": "9356c84b48384494dc1793c05aa3410d629937a5b040cf4514c8795de33c7475",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/code-review",
+      "mode": "120000",
+      "source_sha256": "d5622c89fc695a20ab08cab65f699e60a61b03c98a1157dddede6c3223046fe2",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/debugging",
+      "mode": "120000",
+      "source_sha256": "ae0bf9e9d838201389944f2ffff5a65be2f9505d83faf0d89d6cf4633bab7424",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/github-task",
+      "mode": "120000",
+      "source_sha256": "8c13929fd1e6d30087e236dbf379bec5c79187fd176f4882fa9eb3aabe078caf",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/go-development",
+      "mode": "120000",
+      "source_sha256": "f75f2501352fe1e5f926076637aeba19a064c143f4d59583c98d033388a76aff",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/kubernetes-operator",
+      "mode": "120000",
+      "source_sha256": "0ba21bba24d843dad4d3e40cf8d2f9eecd49e7e31a5533d3b2028248b77f779b",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/readme-writing",
+      "mode": "120000",
+      "source_sha256": "071067fdbfad2b7da7d3bfc66b3f50e0c656b4e8041d2a29918833b1684005c8",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/release",
+      "mode": "120000",
+      "source_sha256": "9aed5d297d0f3edcef3d96833a057948ec0282685a61a9b6d7b0a479f1aa6509",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/security-review",
+      "mode": "120000",
+      "source_sha256": "098cd6634a653a41801b5c560aef9069cb6646e46b5928f11baf9a06b115b24f",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/setup-tooling",
+      "mode": "120000",
+      "source_sha256": "d15e76b5a0146566cb548798fc417dc9c412f91ce8886b25134a7ea0e6702139",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/technical-writing",
+      "mode": "120000",
+      "source_sha256": "bab2645a6f779a88d6b77d34e9267bfbf49604eb1c0220781d2638d39eecbccd",
+      "adapted": false
+    },
+    {
+      "path": ".claude/skills/testing",
+      "mode": "120000",
+      "source_sha256": "b111c3c9ed47aaac641a83ba194e06d09e3aab75262caeb0aec0f3d0c74a1c8f",
+      "adapted": false
+    },
+    {
+      "path": ".codex/agents/implementer.toml",
+      "mode": "100644",
+      "source_sha256": "59a3589bcfeba2ea65e667ec29435ab7a55314c47dbe15328ab6694547371e08",
+      "adapted": false
+    },
+    {
+      "path": ".codex/agents/planner.toml",
+      "mode": "100644",
+      "source_sha256": "563369f95364f5889c5b6b1cbb9599a5956cfa0bd4e2ad3a722642064924d321",
+      "adapted": false
+    },
+    {
+      "path": ".codex/agents/reviewer.toml",
+      "mode": "100644",
+      "source_sha256": "d186b6a47ebd0dabddb682ab76f4c3b0ca67bd03482711581ccd71e45834eb61",
+      "adapted": false
+    },
+    {
+      "path": ".codex/agents/verifier.toml",
+      "mode": "100644",
+      "source_sha256": "8c9e6d7da151e30884ebf75200b5eb70042ae2c2499e0a1a2aa425e1f945a3c5",
+      "adapted": false
+    },
+    {
+      "path": ".dockerignore",
+      "mode": "100644",
+      "source_sha256": "7de910a0658d9db18a4c6635ef7ff2f71ce2b9e9c93097deef071e009f184548",
+      "adapted": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "mode": "100644",
+      "source_sha256": "623f4aad0949de9ee8de78f64f4204631ff9501040e643b298893e5bddf9a774",
+      "adapted": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "source_sha256": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a",
+      "adapted": false
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "mode": "100644",
+      "source_sha256": "534202387afeb2172b4081e6f9571e3de26329388cae1eee165f976b4c846ece",
+      "adapted": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/enhancement.yml",
+      "mode": "100644",
+      "source_sha256": "fca4e7482a79e0c0bfe2a133f1f7c03a01c37b0add2461659873cb2a96115565",
+      "adapted": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "mode": "100644",
+      "source_sha256": "21ec7b44c31399b6143b24ce62f33368f7d5e7ef0fdfe721e86495f6c8623088",
+      "adapted": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/performance.yml",
+      "mode": "100644",
+      "source_sha256": "41d708d77e0c41b72c9f2b3d752d72ad9f23e8a32e837880be6f59ca0c1e15dd",
+      "adapted": true
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/technical_task.yml",
+      "mode": "100644",
+      "source_sha256": "166eb4e982951b000c69cd3991745389f392f345148d272b314beb9ee820f420",
+      "adapted": true
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/bugfix.md",
+      "mode": "100644",
+      "source_sha256": "f70885c14caf5f816fb81c84364b3de7122769d77a9d58dfef178c4352fc2439",
+      "adapted": false
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/documentation.md",
+      "mode": "100644",
+      "source_sha256": "0d6133d5c82f26b7947dd0c0d716824289fe29091549496eb8ef29487d0e3d57",
+      "adapted": false
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/feature.md",
+      "mode": "100644",
+      "source_sha256": "ec097408a07439773eac3fa3d19e93aaef83e9e383c852b81e72b419ad3683de",
+      "adapted": false
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/maintenance.md",
+      "mode": "100644",
+      "source_sha256": "70d536b6901ad1429a6a96265ced119d2e015e7e391746e5f24e5f1113a5496b",
+      "adapted": false
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/performance.md",
+      "mode": "100644",
+      "source_sha256": "7a8f3ad15a6246cabf3f363397874c6a4c24b02d7513d1600431a0921aef5b12",
+      "adapted": false
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/refactor.md",
+      "mode": "100644",
+      "source_sha256": "96cf4e716a245002506c089e5e0685abae7e441b68a28a7947f3d6f1b22a6233",
+      "adapted": false
+    },
+    {
+      "path": ".github/SECURITY.md",
+      "mode": "100644",
+      "source_sha256": "dfc4ec2595097315872a3c50c28e0ddc56138b0c0f847800f38aedb15da63c31",
+      "adapted": true
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "mode": "100644",
+      "source_sha256": "1c8a9ea6ca4a8caad783d53a4a4ee698477d8c92a8ee69292886c2108a59a28e",
+      "adapted": false
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "source_sha256": "aa77ff902b79610dbad17c6e5f8bb0294c26c1a916e2690476834a3dff89d16b",
+      "adapted": true
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "source_sha256": "0c4719a27fc9ecb61c392c2960c47539bf243b8eb4eac85d7bddc23407eac7bc",
+      "adapted": true
+    },
+    {
+      "path": ".opencode/agents/implementer.md",
+      "mode": "100644",
+      "source_sha256": "c32d32ce1efdea1e879c31d3a842a7b8c71d50aef657f0e08a30fd3d81bbf865",
+      "adapted": false
+    },
+    {
+      "path": ".opencode/agents/planner.md",
+      "mode": "100644",
+      "source_sha256": "5dc07fbb4f70966374d831fd29a048cbca917683d6e63d9501de5fd513064cf4",
+      "adapted": false
+    },
+    {
+      "path": ".opencode/agents/reviewer.md",
+      "mode": "100644",
+      "source_sha256": "6570e7eb52c654f64ed2bf04eef42c401a020f785f85b54210d364b268db680d",
+      "adapted": false
+    },
+    {
+      "path": ".opencode/agents/verifier.md",
+      "mode": "100644",
+      "source_sha256": "fc26db2d3ca4f21d33a2ba0b5befef47025db79070af0fb8f7f1f3f9d266c71b",
+      "adapted": false
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "source_sha256": "482aca18273e5b915434e0cf1cd65c6362f2fa590b9fca9ab3a0309c9b52ea26",
+      "adapted": true
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "source_sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "adapted": false
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "source_sha256": "0308b2f8a291dbef994f6e951e2167299d3bed3dbec6b5420b16f21730d4973a",
+      "adapted": true
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "source_sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "adapted": false
+    },
+    {
+      "path": "docs/engineering.md",
+      "mode": "100644",
+      "source_sha256": "5d4e1bc148a2d797f2e7d03d4ef30c934b2d7021716e2dd890a339565b211ad5",
+      "adapted": true
+    },
+    {
+      "path": "docs/glossary.md",
+      "mode": "100644",
+      "source_sha256": "b20fe7a0e9a760504906f4116bf21c277943f6cf57591b392cbae44459205e26",
+      "adapted": true
+    },
+    {
+      "path": "docs/localization.md",
+      "mode": "100644",
+      "source_sha256": "ea2a9b63e41fd3f6af160c77438a1d3b442aba7a9f5e27619fa10ad120710287",
+      "adapted": true
+    },
+    {
+      "path": "docs/writing-style.md",
+      "mode": "100644",
+      "source_sha256": "c2b6621e5367bf001cb0da4ebc4e431a96140178204ec4ddb5b32b61cd13705c",
+      "adapted": true
+    },
+    {
+      "path": "scripts/check-docs.py",
+      "mode": "100644",
+      "source_sha256": "11f425fe71539715fca9305c1e67d14df01c971b1d65ee200d02d1c30a225185",
+      "adapted": true
+    },
+    {
+      "path": "scripts/check-pr.py",
+      "mode": "100644",
+      "source_sha256": "9c065c9794ff25d5c744d57925fb066b8ead02e33f4b5a8dcce88e0fc5a2b210",
+      "adapted": true
+    },
+    {
+      "path": "scripts/gopls-mcp.py",
+      "mode": "100644",
+      "source_sha256": "8a58b8f08357bbdcc57e882299f7c9041a69c9797c61d6a6b52ac7070482a341",
+      "adapted": true
+    },
+    {
+      "path": "scripts/test-dev-tools.py",
+      "mode": "100644",
+      "source_sha256": "96eafb9b0fa19b1d06043cf729a6f98e954df876139c9c36c032292893451b87",
+      "adapted": true
+    }
+  ]
+}
