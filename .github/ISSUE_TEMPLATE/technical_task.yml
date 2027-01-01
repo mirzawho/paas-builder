@@ -1,7 +1,5 @@
 name: Technical task
 description: Describe a bounded engineering change with a verifiable outcome.
-labels:
-- type:chore
 body:
 - type: markdown
   attributes:

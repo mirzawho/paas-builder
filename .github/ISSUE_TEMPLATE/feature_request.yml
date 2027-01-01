@@ -1,7 +1,7 @@
 name: Feature request
 description: Propose a new capability for a use case the product cannot currently support.
 labels:
-- type:feature
+- enhancement
 body:
 - type: markdown
   attributes:

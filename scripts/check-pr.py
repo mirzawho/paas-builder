@@ -102,10 +102,19 @@ def verify_protection(rules):
     checks = rules["required_status_checks"]
     reviews = rules["required_pull_request_reviews"]
     require(checks["strict"] and checks["checks"] == [{"context": JOB, "app_id": APP}]
+            and reviews["required_approving_review_count"] >= 1
+            and reviews["dismiss_stale_reviews"]
             and rules["enforce_admins"]["enabled"] and not rules["allow_force_pushes"]["enabled"]
             and not rules["allow_deletions"]["enabled"]
             and not any((reviews.get("bypass_pull_request_allowances") or {}).values()),
             "unexpected branch protection")
+
+
+def verify_review(review, threads):
+    require(review["reviewDecision"] == "APPROVED"
+            and threads["totalCount"] == len(threads["nodes"])
+            and all(thread["isResolved"] for thread in threads["nodes"]),
+            "missing approval or unresolved review")
 
 
 def check_pr(number, base, head):
@@ -126,9 +135,8 @@ def check_pr(number, base, head):
                                                   timeout=45))
     review = response["data"]["repository"]["pullRequest"]
     threads = review["reviewThreads"]
-    require(not response.get("errors") and review["reviewDecision"] in (None, "APPROVED")
-            and threads["totalCount"] == len(threads["nodes"])
-            and all(t["isResolved"] for t in threads["nodes"]), "incomplete or unresolved review")
+    require(not response.get("errors"), "could not verify PR review")
+    verify_review(review, threads)
     main = api("branches/main")
     require(main["protected"] and main["commit"]["sha"] == base, "stale or unprotected main")
     latest = current_run(pr)

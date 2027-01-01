@@ -112,7 +112,10 @@ class DeliveryTests(unittest.TestCase):
 
     def test_branch_protection_is_not_optional(self):
         rules = {"required_status_checks": {"strict": True, "checks": [{"context": prcheck.JOB, "app_id": prcheck.APP}]},
-                 "required_pull_request_reviews": {}, "enforce_admins": {"enabled": True},
+                 "required_pull_request_reviews": {"required_approving_review_count": 1,
+                                                   "dismiss_stale_reviews": True,
+                                                   "bypass_pull_request_allowances": {"users": [], "teams": [], "apps": []}},
+                 "enforce_admins": {"enabled": True},
                  "allow_force_pushes": {"enabled": False}, "allow_deletions": {"enabled": False}}
         prcheck.verify_protection(rules)
         for key in ("allow_force_pushes", "allow_deletions", "enforce_admins"):
@@ -120,6 +123,23 @@ class DeliveryTests(unittest.TestCase):
             changed[key]["enabled"] = not changed[key]["enabled"]
             with self.subTest(key=key), self.assertRaises(ValueError):
                 prcheck.verify_protection(changed)
+        for key, value in (("required_approving_review_count", 0), ("dismiss_stale_reviews", False)):
+            changed = deepcopy(rules)
+            changed["required_pull_request_reviews"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                prcheck.verify_protection(changed)
+
+    def test_review_requires_approval_and_resolved_threads(self):
+        review = {"reviewDecision": "APPROVED"}
+        threads = {"totalCount": 1, "nodes": [{"isResolved": True}]}
+        prcheck.verify_review(review, threads)
+        for changed_review, changed_threads in (
+                ({"reviewDecision": None}, threads),
+                ({"reviewDecision": "REVIEW_REQUIRED"}, threads),
+                (review, {"totalCount": 1, "nodes": [{"isResolved": False}]}),
+                (review, {"totalCount": 2, "nodes": [{"isResolved": True}]})):
+            with self.subTest(review=changed_review, threads=changed_threads), self.assertRaises(ValueError):
+                prcheck.verify_review(changed_review, changed_threads)
 
 
 class ModuleTests(unittest.TestCase):
