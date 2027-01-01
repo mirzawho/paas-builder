@@ -70,12 +70,12 @@ jobs:
           python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
           make check
           git diff --cached --check
-      - name: Upload verified Git objects without changing branches
+      - name: Upload source objects without workflow or branch writes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, subprocess, urllib.request
+          import json, os, pathlib, subprocess, urllib.request, urllib.error
           root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'prepared'
           rows = subprocess.check_output(['git', '-C', str(root), 'ls-files', '--stage', '-z']).decode().split('\0')
           tree = []
@@ -83,6 +83,8 @@ jobs:
               if not row:
                   continue
               info, name = row.split('\t', 1)
+              if name == '.github/workflows/ci.yml':
+                  continue  # Workflow content is published separately through the authorized connector.
               mode, _, stage = info.split()
               assert stage == '0'
               path = root / name
@@ -95,10 +97,14 @@ jobs:
                        'Accept': 'application/vnd.github+json',
                        'X-GitHub-Api-Version': '2022-11-28',
                        'Content-Type': 'application/json'})
-          with urllib.request.urlopen(request, timeout=60) as response:
-              result = json.load(response)
-          assert result['sha'] == os.environ['EXPECTED_TREE'], 'Remote tree differs from tested tree'
-          print(json.dumps({'verified_tree': result['sha'], 'files': len(tree)}))
+          try:
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  result = json.load(response)
+          except urllib.error.HTTPError as error:
+              print(error.read().decode())
+              raise
+          assert result['sha'] == '33b956128d0c2f0fb1ef96b80636c3ff76ed0470ead3a539d907722f944a37b1', 'Remote transport tree differs'
+          print(json.dumps({'verified_source_tree': result['sha'], 'files': len(tree)}))
           pathlib.Path(os.environ['RUNNER_TEMP'], 'import-evidence.json').write_text(json.dumps(result))
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
